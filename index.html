@@ -3494,7 +3494,7 @@
         const nebulaRadius = 3.45 + (PHOTO_COUNT - 8) * 0.12;
         const nebulaSlot = new THREE.Vector3(Math.cos(galAng) * nebulaRadius, 2.8 + (i % 3) * 0.85, Math.sin(galAng) * nebulaRadius);
 
-        const cardObj = { index: i, root, photoMat, treeSlot, nebulaSlot, curScale: 0.20 };
+        const cardObj = { index: i, root, photoMat, treeSlot, nebulaSlot, curScale: 0.58 };
         hit.userData.photoCard = cardObj;
         photoHitMeshes.push(hit);
         photoCards.push(cardObj);
@@ -5266,7 +5266,7 @@
             const frontDir = new THREE.Vector3(0, 0, -3.4).applyQuaternion(camera.quaternion).add(camera.position);
             pc.root.position.lerp(frontDir, Math.min(1, dt * 7));
             pc.root.quaternion.slerp(camera.quaternion, Math.min(1, dt * 7));
-            pc.curScale = lerp(pc.curScale, 1.32, Math.min(1, dt * 7));
+            pc.curScale = lerp(pc.curScale, 1.95, Math.min(1, dt * 7));
           } else {
             const localTarget = pc.treeSlot.clone().lerp(pc.nebulaSlot, state.nebulaBlend);
             const worldTarget = localTarget.applyMatrix4(worldPivot.matrixWorld);
@@ -5274,7 +5274,7 @@
             dummyObj.position.copy(pc.root.position);
             dummyObj.lookAt(camera.position);
             pc.root.quaternion.slerp(dummyObj.quaternion, Math.min(1, dt * 6));
-            const targetSc = state.nebulaBlend > 0.3 ? 0.86 : 0.22;
+            const targetSc = state.nebulaBlend > 0.3 ? 1.15 : 0.58;
             pc.curScale = lerp(pc.curScale, targetSc, Math.min(1, dt * 6));
           }
           pc.root.scale.setScalar(pc.curScale);
